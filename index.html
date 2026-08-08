@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nexus - Interface Personnalisable</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; color: #333; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        button { background-color: #4CAF50; color: white; padding: 10px; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        input { padding: 8px; margin: 5px; }
+        #logs { background-color: #fff; border: 1px solid #ccc; padding: 10px; height: 200px; overflow-y: scroll; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Nexus - Système Polymorphe Autonome</h1>
+        <h2>Personnalisez cette interface via templates/index.html</h2>
+        
+        <h3>Scan Omniscience</h3>
+        <input type="text" id="scan_target" placeholder="Cible">
+        <button onclick="scan()">Scanner</button>
+        
+        <h3>Générer Sous-entité</h3>
+        <input type="text" id="sub_type" placeholder="Type">
+        <button onclick="generateSub()">Générer</button>
+        
+        <h3>Créer Wallet Crypto</h3>
+        <button onclick="createWallet()">Créer</button>
+        
+        <h3>Scanner Intrus</h3>
+        <button onclick="scanIntruders()">Scanner</button>
+        
+        <h3>Logs</h3>
+        <div id="logs"></div>
+    </div>
+
+    <script>
+        function log(message) {
+            document.getElementById('logs').innerHTML += '<p>' + message + '</p>';
+        }
+        
+        function scan() {
+            const target = document.getElementById('scan_target').value;
+            fetch('/scan', { method: 'POST', body: new FormData(document.querySelector('form')) || new FormData() })
+                .then(response => response.json())
+                .then(data => log('Scan: ' + JSON.stringify(data)));
+        }
+        
+        function generateSub() {
+            const type = document.getElementById('sub_type').value;
+            const formData = new FormData();
+            formData.append('type', type);
+            fetch('/generate_sub', { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(data => log(data.message));
+        }
+        
+        function createWallet() {
+            fetch('/finance/wallet', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => log('Wallet: ' + data.address));
+        }
+        
+        function scanIntruders() {
+            fetch('/surveillance/scan', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => log('Intrus: ' + JSON.stringify(data)));
+        }
+    </script>
+</body>
+</html>
